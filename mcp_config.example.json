@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "veriscope": {
+      "command": "node",
+      "args": ["C:/Users/princ/OneDrive/Desktop/plugin/dist/server.js"],
+      "timeoutSeconds": 120,
+      "env": {
+        "GITHUB_TOKEN": "",
+        "GITLAB_TOKEN": "",
+        "YOUTUBE_API_KEY": "",
+        "TAVILY_API_KEY": "",
+        "BRAVE_API_KEY": "",
+        "EXA_API_KEY": "",
+        "VERISCOPE_LOG_LEVEL": "info"
+      }
+    }
+  }
+}

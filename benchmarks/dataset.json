@@ -1,0 +1,996 @@
+[
+  {
+    "id": "ts-01",
+    "category": "troubleshooting",
+    "query": "Node.js 22 ECONNREFUSED localhost IPv6 fetch error in Docker",
+    "claims": [
+      {
+        "statement": "Node.js 22 defaults DNS resolution order to verbatim causing localhost to resolve to ::1 in Docker.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Passing --dns-result-order=ipv4first resolves localhost IPv6 connection refused errors in Node.js.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Upgrading to Node.js 29.4 automatically disables IPv6 inside Docker containers.",
+        "expectedVerdict": "UNSUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "ts01-gh",
+        "platform": "github",
+        "sourceType": "issue_thread",
+        "title": "ECONNREFUSED ::1 when fetching localhost inside Docker on Node 22",
+        "url": "https://github.com/nodejs/node/issues/40702",
+        "canonicalUrl": "https://github.com/nodejs/node/issues/40702",
+        "domain": "github.com",
+        "author": "docker_sre",
+        "publishedAt": "2026-10-12T00:00:00Z",
+        "snippet": "In production Docker containers, Node.js 22 defaults DNS resolution order to verbatim causing localhost to resolve to ::1. Passing --dns-result-order=ipv4first resolves localhost IPv6 connection refused errors.",
+        "fullText": "Repro in Docker: Node.js 22 defaults DNS resolution order to verbatim causing localhost to resolve to ::1 in Docker. Workaround: passing --dns-result-order=ipv4first resolves localhost IPv6 connection refused errors in Node.js reliably.",
+        "engagement": { "comments": 64, "score": 140 },
+        "scores": { "freshness": 0.9, "humanSignal": 0.9, "authority": 0.9, "spamRisk": 0.05, "relevance": 0.95 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "ts01-se",
+        "platform": "stackexchange",
+        "sourceType": "qa_answer",
+        "title": "Node 22 fetch ECONNREFUSED ::1 localhost Docker",
+        "url": "https://stackoverflow.com/questions/72498560",
+        "canonicalUrl": "https://stackoverflow.com/questions/72498560",
+        "domain": "stackoverflow.com",
+        "author": "net_eng",
+        "publishedAt": "2026-09-20T00:00:00Z",
+        "snippet": "Accepted answer: Passing --dns-result-order=ipv4first resolves localhost IPv6 connection refused errors in Node.js.",
+        "engagement": { "score": 210, "comments": 12, "accepted": true },
+        "scores": { "freshness": 0.85, "humanSignal": 0.88, "authority": 0.9, "spamRisk": 0.02, "relevance": 0.92 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "ts01-seo",
+        "platform": "web",
+        "sourceType": "article",
+        "title": "Top 10 Best Ultimate Guide Docker Fixes in 2026!",
+        "url": "https://top10devtools.example.com/node-docker-fix",
+        "canonicalUrl": "https://top10devtools.example.com/node-docker-fix",
+        "domain": "top10devtools.example.com",
+        "snippet": "Upgrading to Node.js 29.4 automatically disables IPv6 inside Docker containers! Use code FIX20 with our affiliate link and sign up today!",
+        "engagement": {},
+        "scores": { "freshness": 0.5, "humanSignal": 0.1, "authority": 0.2, "spamRisk": 0.9, "relevance": 0.5 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "ts-02",
+    "category": "troubleshooting",
+    "query": "PostgreSQL PgBouncer prepared statements error in transaction pooling mode",
+    "claims": [
+      {
+        "statement": "PgBouncer 1.21 and newer supports protocol-level prepared statements in transaction pooling mode.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Setting max_prepared_statements greater than zero enables prepared statement caching in PgBouncer.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "PgBouncer never supports prepared statements in transaction pooling mode.",
+        "expectedVerdict": "CONTRADICTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "ts02-gh",
+        "platform": "github",
+        "sourceType": "primary_code",
+        "title": "PgBouncer 1.21 Release Notes: Prepared Statements in Transaction Pooling",
+        "url": "https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_21_0",
+        "canonicalUrl": "https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_21_0",
+        "domain": "github.com",
+        "author": "pgbouncer",
+        "publishedAt": "2026-08-01T00:00:00Z",
+        "snippet": "PgBouncer 1.21 and newer supports protocol-level prepared statements in transaction pooling mode by setting max_prepared_statements greater than zero.",
+        "fullText": "PgBouncer 1.21 and newer supports protocol-level prepared statements in transaction pooling mode. Setting max_prepared_statements greater than zero enables prepared statement caching in PgBouncer. Earlier claims that PgBouncer never supports prepared statements in transaction pooling mode are now outdated and false.",
+        "engagement": { "stars": 3200 },
+        "scores": { "freshness": 0.85, "humanSignal": 0.8, "authority": 0.95, "spamRisk": 0.02, "relevance": 0.95 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "ts02-old-web",
+        "platform": "web",
+        "sourceType": "article",
+        "title": "Why PgBouncer breaks prepared statements",
+        "url": "https://oldpgblog.example.org/pgbouncer-prepared",
+        "canonicalUrl": "https://oldpgblog.example.org/pgbouncer-prepared",
+        "domain": "oldpgblog.example.org",
+        "publishedAt": "2021-04-01T00:00:00Z",
+        "snippet": "PgBouncer never supports prepared statements in transaction pooling mode so disable them in your ORM.",
+        "engagement": {},
+        "scores": { "freshness": 0.1, "humanSignal": 0.45, "authority": 0.4, "spamRisk": 0.15, "relevance": 0.8 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "ts-03",
+    "category": "troubleshooting",
+    "query": "React 19 hydration mismatch error caused by browser extensions",
+    "claims": [
+      {
+        "statement": "React 19 displays a unified diff showing the exact mismatched DOM attributes during hydration errors.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Browser extensions injecting script tags into head or body can trigger React hydration warnings.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "ts03-doc",
+        "platform": "web",
+        "sourceType": "official_doc",
+        "title": "React 19 Improvements to Hydration Errors",
+        "url": "https://react.dev/blog/2024/12/05/react-19",
+        "canonicalUrl": "https://react.dev/blog/2024/12/05/react-19",
+        "domain": "react.dev",
+        "publishedAt": "2026-01-10T00:00:00Z",
+        "snippet": "React 19 displays a unified diff showing the exact mismatched DOM attributes during hydration errors.",
+        "engagement": {},
+        "scores": { "freshness": 0.8, "humanSignal": 0.55, "authority": 0.95, "spamRisk": 0.02, "relevance": 0.95 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "ts03-hn",
+        "platform": "hackernews",
+        "sourceType": "community_post",
+        "title": "React 19 hydration error debugging in production",
+        "url": "https://news.ycombinator.com/item?id=41234567",
+        "canonicalUrl": "https://news.ycombinator.com/item?id=41234567",
+        "domain": "news.ycombinator.com",
+        "author": "fe_lead",
+        "publishedAt": "2026-07-15T00:00:00Z",
+        "snippet": "In production we still see browser extensions injecting script tags into head or body triggering React hydration warnings.",
+        "engagement": { "score": 95, "comments": 42 },
+        "scores": { "freshness": 0.88, "humanSignal": 0.86, "authority": 0.78, "spamRisk": 0.05, "relevance": 0.9 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "ts03-reddit",
+        "platform": "reddit",
+        "sourceType": "community_post",
+        "title": "PSA: Password manager extensions causing hydration mismatch",
+        "url": "https://www.reddit.com/r/reactjs/comments/hyd19",
+        "canonicalUrl": "https://www.reddit.com/r/reactjs/comments/hyd19",
+        "domain": "reddit.com",
+        "author": "react_dev_99",
+        "publishedAt": "2026-09-02T00:00:00Z",
+        "snippet": "Confirmed in our app: browser extensions injecting script tags into head or body trigger React hydration warnings.",
+        "engagement": { "score": 140, "comments": 35, "upvoteRatio": 0.96 },
+        "scores": { "freshness": 0.9, "humanSignal": 0.84, "authority": 0.72, "spamRisk": 0.05, "relevance": 0.9 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "ts-04",
+    "category": "troubleshooting",
+    "query": "Vite ESM build memory leak out of memory heap limit",
+    "claims": [
+      {
+        "statement": "Setting NODE_OPTIONS=--max-old-space-size=4096 mitigates Vite production build heap exhaustion.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Disabling sourcemaps in large Vite builds reduces peak memory usage.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "ts04-gh",
+        "platform": "github",
+        "sourceType": "issue_thread",
+        "title": "FATAL ERROR: JavaScript heap out of memory during vite build",
+        "url": "https://github.com/vitejs/vite/issues/2433",
+        "canonicalUrl": "https://github.com/vitejs/vite/issues/2433",
+        "domain": "github.com",
+        "author": "build_ops",
+        "publishedAt": "2026-11-01T00:00:00Z",
+        "snippet": "In CI production builds, setting NODE_OPTIONS=--max-old-space-size=4096 mitigates Vite production build heap exhaustion. Disabling sourcemaps in large Vite builds reduces peak memory usage by 45%.",
+        "engagement": { "comments": 112, "score": 250 },
+        "scores": { "freshness": 0.92, "humanSignal": 0.92, "authority": 0.9, "spamRisk": 0.02, "relevance": 0.95 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "ts04-gl",
+        "platform": "gitlab",
+        "sourceType": "issue_thread",
+        "title": "GitLab CI runner OOM during Vite bundle",
+        "url": "https://gitlab.com/acme/frontend/-/issues/88",
+        "canonicalUrl": "https://gitlab.com/acme/frontend/-/issues/88",
+        "domain": "gitlab.com",
+        "author": "ci_runner",
+        "publishedAt": "2026-10-15T00:00:00Z",
+        "snippet": "Workaround verified: disabling sourcemaps in large Vite builds reduces peak memory usage.",
+        "engagement": { "comments": 14, "score": 19 },
+        "scores": { "freshness": 0.9, "humanSignal": 0.85, "authority": 0.82, "spamRisk": 0.02, "relevance": 0.9 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "ts-05",
+    "category": "troubleshooting",
+    "query": "SQLite SQLITE_BUSY database is locked error under concurrent writes",
+    "claims": [
+      {
+        "statement": "Enabling PRAGMA journal_mode=WAL and setting busy_timeout reduces SQLITE_BUSY lock errors.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "SQLite WAL mode supports multiple simultaneous write transactions in parallel.",
+        "expectedVerdict": "CONTRADICTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "ts05-doc",
+        "platform": "web",
+        "sourceType": "official_doc",
+        "title": "SQLite Write-Ahead Logging Documentation",
+        "url": "https://www.sqlite.org/wal.html",
+        "canonicalUrl": "https://www.sqlite.org/wal.html",
+        "domain": "sqlite.org",
+        "publishedAt": "2026-06-01T00:00:00Z",
+        "snippet": "Enabling PRAGMA journal_mode=WAL and setting busy_timeout reduces SQLITE_BUSY lock errors. However, SQLite WAL mode does not support multiple simultaneous write transactions in parallel; only one writer can proceed at a time.",
+        "fullText": "Enabling PRAGMA journal_mode=WAL and setting busy_timeout reduces SQLITE_BUSY lock errors. Note that SQLite WAL mode does not support multiple simultaneous write transactions in parallel; writes remain serialized.",
+        "engagement": {},
+        "scores": { "freshness": 0.85, "humanSignal": 0.7, "authority": 0.98, "spamRisk": 0.0, "relevance": 0.96 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "ts05-web-wrong",
+        "platform": "web",
+        "sourceType": "article",
+        "title": "Quick SQLite Scaling Tips",
+        "url": "https://devtips.example.org/sqlite-wal",
+        "canonicalUrl": "https://devtips.example.org/sqlite-wal",
+        "domain": "devtips.example.org",
+        "publishedAt": "2025-02-01T00:00:00Z",
+        "snippet": "SQLite WAL mode supports multiple simultaneous write transactions in parallel for web apps.",
+        "engagement": {},
+        "scores": { "freshness": 0.5, "humanSignal": 0.35, "authority": 0.4, "spamRisk": 0.25, "relevance": 0.7 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "cmp-01",
+    "category": "tool_comparison",
+    "query": "Bun vs Deno 2 Node.js compatibility in production",
+    "claims": [
+      {
+        "statement": "Deno 2 added native package.json and node_modules support for Node.js compatibility.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Practitioners report occasional native N-API addon edge cases in Bun production deployments.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Bun has 100% bug-free drop-in Node.js compatibility with zero edge cases.",
+        "expectedVerdict": "CONTRADICTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "cmp01-doc",
+        "platform": "web",
+        "sourceType": "official_doc",
+        "title": "Announcing Deno 2",
+        "url": "https://deno.com/blog/v2.0",
+        "canonicalUrl": "https://deno.com/blog/v2.0",
+        "domain": "deno.com",
+        "publishedAt": "2026-03-01T00:00:00Z",
+        "snippet": "Deno 2 added native package.json and node_modules support for Node.js compatibility.",
+        "engagement": {},
+        "scores": { "freshness": 0.85, "humanSignal": 0.5, "authority": 0.95, "spamRisk": 0.05, "relevance": 0.95 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "cmp01-gh",
+        "platform": "github",
+        "sourceType": "issue_thread",
+        "title": "Native N-API addon segfault in Bun production worker",
+        "url": "https://github.com/oven-sh/bun/issues/14011",
+        "canonicalUrl": "https://github.com/oven-sh/bun/issues/14011",
+        "domain": "github.com",
+        "author": "infra_kim",
+        "publishedAt": "2026-11-10T00:00:00Z",
+        "snippet": "Practitioners report occasional native N-API addon edge cases in Bun production deployments. Bun does not have 100% bug-free drop-in Node.js compatibility with zero edge cases.",
+        "engagement": { "comments": 52, "score": 118 },
+        "scores": { "freshness": 0.95, "humanSignal": 0.91, "authority": 0.88, "spamRisk": 0.02, "relevance": 0.94 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "cmp01-promo",
+        "platform": "web",
+        "sourceType": "article",
+        "title": "Bun is a Game-Changer! 10x Faster Drop-In Replacement",
+        "url": "https://bestaiapps.example.com/bun-hype",
+        "canonicalUrl": "https://bestaiapps.example.com/bun-hype",
+        "domain": "bestaiapps.example.com",
+        "snippet": "Bun has 100% bug-free drop-in Node.js compatibility with zero edge cases! Sign up today!",
+        "engagement": {},
+        "scores": { "freshness": 0.6, "humanSignal": 0.1, "authority": 0.2, "spamRisk": 0.88, "relevance": 0.6 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "cmp-02",
+    "category": "tool_comparison",
+    "query": "Vitest vs Jest performance in TypeScript ESM monorepos",
+    "claims": [
+      {
+        "statement": "Vitest runs TypeScript ESM tests natively via Vite transform pipeline without extra Babel config.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Teams migrating from Jest to Vitest report faster watch-mode feedback loops.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "cmp02-doc",
+        "platform": "web",
+        "sourceType": "official_doc",
+        "title": "Vitest Guide: Comparisons with Jest",
+        "url": "https://vitest.dev/guide/comparisons.html",
+        "canonicalUrl": "https://vitest.dev/guide/comparisons.html",
+        "domain": "vitest.dev",
+        "publishedAt": "2026-09-01T00:00:00Z",
+        "snippet": "Vitest runs TypeScript ESM tests natively via Vite transform pipeline without extra Babel config.",
+        "engagement": {},
+        "scores": { "freshness": 0.9, "humanSignal": 0.55, "authority": 0.92, "spamRisk": 0.02, "relevance": 0.95 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "cmp02-hn",
+        "platform": "hackernews",
+        "sourceType": "community_post",
+        "title": "We migrated 1,200 Jest tests to Vitest",
+        "url": "https://news.ycombinator.com/item?id=42010011",
+        "canonicalUrl": "https://news.ycombinator.com/item?id=42010011",
+        "domain": "news.ycombinator.com",
+        "author": "ts_architect",
+        "publishedAt": "2026-10-05T00:00:00Z",
+        "snippet": "We migrated from Jest to Vitest in our monorepo and teams report faster watch-mode feedback loops (down from 14s to 900ms).",
+        "engagement": { "score": 210, "comments": 88 },
+        "scores": { "freshness": 0.92, "humanSignal": 0.9, "authority": 0.78, "spamRisk": 0.02, "relevance": 0.92 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "cmp02-reddit",
+        "platform": "reddit",
+        "sourceType": "community_post",
+        "title": "Jest to Vitest migration results",
+        "url": "https://www.reddit.com/r/typescript/comments/vitest_mig",
+        "canonicalUrl": "https://www.reddit.com/r/typescript/comments/vitest_mig",
+        "domain": "reddit.com",
+        "author": "mono_dev",
+        "publishedAt": "2026-10-20T00:00:00Z",
+        "snippet": "Teams migrating from Jest to Vitest report faster watch-mode feedback loops and cleaner ESM handling.",
+        "engagement": { "score": 135, "comments": 41, "upvoteRatio": 0.95 },
+        "scores": { "freshness": 0.93, "humanSignal": 0.87, "authority": 0.72, "spamRisk": 0.03, "relevance": 0.9 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "cmp-03",
+    "category": "tool_comparison",
+    "query": "Biome vs ESLint Prettier speed and rule coverage",
+    "claims": [
+      {
+        "statement": "Biome formats and lints JavaScript and TypeScript significantly faster than ESLint plus Prettier.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Biome has fewer type-aware lint rules than typescript-eslint.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "cmp03-gh",
+        "platform": "github",
+        "sourceType": "primary_code",
+        "title": "biomejs/biome README & Benchmarks",
+        "url": "https://github.com/biomejs/biome",
+        "canonicalUrl": "https://github.com/biomejs/biome",
+        "domain": "github.com",
+        "author": "biomejs",
+        "publishedAt": "2026-11-18T00:00:00Z",
+        "snippet": "Biome formats and lints JavaScript and TypeScript significantly faster than ESLint plus Prettier in Rust.",
+        "engagement": { "stars": 16000 },
+        "scores": { "freshness": 0.95, "humanSignal": 0.82, "authority": 0.92, "spamRisk": 0.02, "relevance": 0.94 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "cmp03-bsky",
+        "platform": "bluesky",
+        "sourceType": "community_post",
+        "title": "@tseng.bsky.social on Biome vs typescript-eslint",
+        "url": "https://bsky.app/profile/tseng.bsky.social/post/991",
+        "canonicalUrl": "https://bsky.app/profile/tseng.bsky.social/post/991",
+        "domain": "bsky.app",
+        "author": "tseng.bsky.social",
+        "publishedAt": "2026-11-22T00:00:00Z",
+        "snippet": "Switched to Biome for formatting, however Biome has fewer type-aware lint rules than typescript-eslint so we still keep eslint in CI.",
+        "engagement": { "score": 65, "comments": 18 },
+        "scores": { "freshness": 0.96, "humanSignal": 0.85, "authority": 0.68, "spamRisk": 0.03, "relevance": 0.9 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "cmp03-hn",
+        "platform": "hackernews",
+        "sourceType": "community_post",
+        "title": "HN discussion: Biome in large TS codebases",
+        "url": "https://news.ycombinator.com/item?id=42088122",
+        "canonicalUrl": "https://news.ycombinator.com/item?id=42088122",
+        "domain": "news.ycombinator.com",
+        "author": "lint_fan",
+        "publishedAt": "2026-11-25T00:00:00Z",
+        "snippet": "Agreed: Biome has fewer type-aware lint rules than typescript-eslint, though speed is great.",
+        "engagement": { "score": 88, "comments": 39 },
+        "scores": { "freshness": 0.96, "humanSignal": 0.84, "authority": 0.74, "spamRisk": 0.02, "relevance": 0.9 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "cmp-04",
+    "category": "tool_comparison",
+    "query": "DuckDB vs ClickHouse for local analytical parquet queries",
+    "claims": [
+      {
+        "statement": "DuckDB runs in-process without requiring a separate server daemon for local Parquet analytics.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "ClickHouse is designed as a distributed OLAP database for high-concurrency multi-terabyte workloads.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "cmp04-gh",
+        "platform": "github",
+        "sourceType": "primary_code",
+        "title": "duckdb/duckdb",
+        "url": "https://github.com/duckdb/duckdb",
+        "canonicalUrl": "https://github.com/duckdb/duckdb",
+        "domain": "github.com",
+        "author": "duckdb",
+        "publishedAt": "2026-12-01T00:00:00Z",
+        "snippet": "DuckDB runs in-process without requiring a separate server daemon for local Parquet analytics.",
+        "engagement": { "stars": 25000 },
+        "scores": { "freshness": 0.97, "humanSignal": 0.8, "authority": 0.95, "spamRisk": 0.01, "relevance": 0.95 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "cmp04-doc",
+        "platform": "web",
+        "sourceType": "official_doc",
+        "title": "ClickHouse Architecture Overview",
+        "url": "https://clickhouse.com/docs/en/intro",
+        "canonicalUrl": "https://clickhouse.com/docs/en/intro",
+        "domain": "clickhouse.com",
+        "publishedAt": "2026-10-01T00:00:00Z",
+        "snippet": "ClickHouse is designed as a distributed OLAP database for high-concurrency multi-terabyte workloads.",
+        "engagement": {},
+        "scores": { "freshness": 0.9, "humanSignal": 0.55, "authority": 0.94, "spamRisk": 0.02, "relevance": 0.93 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "cmp-05",
+    "category": "tool_comparison",
+    "query": "Redis vs Valkey license change migration experience",
+    "claims": [
+      {
+        "statement": "Valkey is a Linux Foundation open-source fork of Redis created after the Redis 7.4 license change.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Valkey is incompatible with existing Redis client libraries.",
+        "expectedVerdict": "CONTRADICTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "cmp05-gh",
+        "platform": "github",
+        "sourceType": "primary_code",
+        "title": "valkey-io/valkey",
+        "url": "https://github.com/valkey-io/valkey",
+        "canonicalUrl": "https://github.com/valkey-io/valkey",
+        "domain": "github.com",
+        "author": "valkey-io",
+        "publishedAt": "2026-11-05T00:00:00Z",
+        "snippet": "Valkey is a Linux Foundation open-source fork of Redis created after the Redis 7.4 license change. Valkey is not incompatible with existing Redis client libraries; it maintains RESP protocol compatibility.",
+        "fullText": "Valkey is a Linux Foundation open-source fork of Redis created after the Redis 7.4 license change. Claims that Valkey is incompatible with existing Redis client libraries are false; existing Redis clients work out of the box.",
+        "engagement": { "stars": 19500 },
+        "scores": { "freshness": 0.94, "humanSignal": 0.85, "authority": 0.95, "spamRisk": 0.01, "relevance": 0.96 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "cmp05-web-bad",
+        "platform": "web",
+        "sourceType": "article",
+        "title": "Cache Migration Confusion",
+        "url": "https://randomcacheblog.example.org/valkey",
+        "canonicalUrl": "https://randomcacheblog.example.org/valkey",
+        "domain": "randomcacheblog.example.org",
+        "publishedAt": "2025-05-01T00:00:00Z",
+        "snippet": "Valkey is incompatible with existing Redis client libraries according to some rumors.",
+        "engagement": {},
+        "scores": { "freshness": 0.4, "humanSignal": 0.3, "authority": 0.35, "spamRisk": 0.25, "relevance": 0.6 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "fc-01",
+    "category": "fact_check",
+    "query": "Did Python 4.2 release with a built-in Rust compiler?",
+    "claims": [
+      {
+        "statement": "Python 4.2 released with a built-in Rust compiler.",
+        "expectedVerdict": "CONTRADICTED"
+      },
+      {
+        "statement": "CPython 3.13 introduced experimental free-threaded mode without the GIL.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "fc01-gh",
+        "platform": "github",
+        "sourceType": "primary_code",
+        "title": "python/cpython Releases",
+        "url": "https://github.com/python/cpython/releases",
+        "canonicalUrl": "https://github.com/python/cpython/releases",
+        "domain": "github.com",
+        "author": "python",
+        "publishedAt": "2026-10-15T00:00:00Z",
+        "snippet": "CPython 3.13 introduced experimental free-threaded mode without the GIL. Python 4.2 does not exist and there is no built-in Rust compiler.",
+        "engagement": { "stars": 64000 },
+        "scores": { "freshness": 0.93, "humanSignal": 0.85, "authority": 0.98, "spamRisk": 0.0, "relevance": 0.97 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "fc-02",
+    "category": "fact_check",
+    "query": "Clickbait YouTube claim: Is Rust dead in 2026?",
+    "claims": [
+      {
+        "statement": "Rust is dead in 2026 and companies are abandoning it.",
+        "expectedVerdict": "CONTRADICTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "fc02-yt",
+        "platform": "youtube",
+        "sourceType": "video_transcript",
+        "title": "RUST IS DEAD IN 2026?! Companies Are Abandoning It!",
+        "url": "https://www.youtube.com/watch?v=rust2026&t=35",
+        "canonicalUrl": "https://www.youtube.com/watch?v=rust2026",
+        "domain": "youtube.com",
+        "author": "SystemsWeekly",
+        "publishedAt": "2026-11-28T00:00:00Z",
+        "snippet": "RUST IS DEAD IN 2026?! Companies Are Abandoning It!",
+        "fullText": "[0:35] Clickbait title aside, Rust is not dead in 2026 and companies are not abandoning it; production usage in Linux and cloud infrastructure keeps growing.",
+        "engagement": { "views": 92000 },
+        "scores": { "freshness": 0.97, "humanSignal": 0.82, "authority": 0.78, "spamRisk": 0.05, "relevance": 0.95 },
+        "metadata": { "hasTranscript": true, "timestampSec": 35 },
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "fc-03",
+    "category": "fact_check",
+    "query": "Single-source rumor: Did MegaCloud acquire Tailwind Labs?",
+    "claims": [
+      {
+        "statement": "MegaCloud acquired Tailwind Labs for 400 million dollars.",
+        "expectedVerdict": "UNSUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "fc03-rumor",
+        "platform": "reddit",
+        "sourceType": "community_post",
+        "title": "Rumor: MegaCloud acquired Tailwind Labs",
+        "url": "https://www.reddit.com/r/webdev/comments/rumor_tw",
+        "canonicalUrl": "https://www.reddit.com/r/webdev/comments/rumor_tw",
+        "domain": "reddit.com",
+        "author": "anon_tipster",
+        "publishedAt": "2026-12-10T00:00:00Z",
+        "snippet": "Heard MegaCloud acquired Tailwind Labs for 400 million dollars.",
+        "engagement": { "score": 8, "comments": 2 },
+        "scores": { "freshness": 0.98, "humanSignal": 0.45, "authority": 0.3, "spamRisk": 0.15, "relevance": 0.8 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "fc-04",
+    "category": "fact_check",
+    "query": "Is Create React App still recommended by the React team?",
+    "claims": [
+      {
+        "statement": "Create React App is the recommended starter for new React applications.",
+        "expectedVerdict": "CONTRADICTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "fc04-old",
+        "platform": "web",
+        "sourceType": "article",
+        "title": "Getting Started with React",
+        "url": "https://oldtutorials.example.org/cra",
+        "canonicalUrl": "https://oldtutorials.example.org/cra",
+        "domain": "oldtutorials.example.org",
+        "publishedAt": "2020-06-01T00:00:00Z",
+        "snippet": "Create React App is the recommended starter for new React applications.",
+        "engagement": {},
+        "scores": { "freshness": 0.08, "humanSignal": 0.35, "authority": 0.4, "spamRisk": 0.15, "relevance": 0.8 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "fc04-official",
+        "platform": "web",
+        "sourceType": "official_doc",
+        "title": "Sunsetting Create React App",
+        "url": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+        "canonicalUrl": "https://react.dev/blog/2025/02/14/sunsetting-create-react-app",
+        "domain": "react.dev",
+        "publishedAt": "2026-02-14T00:00:00Z",
+        "snippet": "Create React App is deprecated and no longer maintained as the recommended starter for new React applications; migrate to Vite or a framework.",
+        "engagement": {},
+        "scores": { "freshness": 0.88, "humanSignal": 0.7, "authority": 0.98, "spamRisk": 0.0, "relevance": 0.98 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "fc-05",
+    "category": "fact_check",
+    "query": "SEO spam claim: Does HyperCache Pro deliver 10x speedup with zero config?",
+    "claims": [
+      {
+        "statement": "HyperCache Pro delivers 10x speedup over Redis with zero configuration.",
+        "expectedVerdict": "UNSUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "fc05-seo",
+        "platform": "web",
+        "sourceType": "article",
+        "title": "Top 10 Best Revolutionary Caching Tools in 2026!",
+        "url": "https://bestaiapps.example.com/hypercache",
+        "canonicalUrl": "https://bestaiapps.example.com/hypercache",
+        "domain": "bestaiapps.example.com",
+        "snippet": "HyperCache Pro delivers 10x speedup over Redis with zero configuration! Use code CACHE50 with our affiliate link and sign up today!",
+        "engagement": {},
+        "scores": { "freshness": 0.7, "humanSignal": 0.08, "authority": 0.15, "spamRisk": 0.92, "relevance": 0.7 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "sent-01",
+    "category": "community_sentiment",
+    "query": "Is Tailwind CSS v4 worth upgrading to in production?",
+    "claims": [
+      {
+        "statement": "Tailwind CSS v4 uses a Rust-powered Oxide engine for significantly faster incremental builds.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Some teams hit plugin compatibility caveats when migrating from Tailwind v3 JavaScript configs to v4 CSS-first configs.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "s01-doc",
+        "platform": "web",
+        "sourceType": "official_doc",
+        "title": "Tailwind CSS v4.0 Release",
+        "url": "https://tailwindcss.com/blog/tailwindcss-v4",
+        "canonicalUrl": "https://tailwindcss.com/blog/tailwindcss-v4",
+        "domain": "tailwindcss.com",
+        "publishedAt": "2026-04-01T00:00:00Z",
+        "snippet": "Tailwind CSS v4 uses a Rust-powered Oxide engine for significantly faster incremental builds.",
+        "engagement": {},
+        "scores": { "freshness": 0.85, "humanSignal": 0.5, "authority": 0.95, "spamRisk": 0.02, "relevance": 0.95 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "s01-gh",
+        "platform": "github",
+        "sourceType": "issue_thread",
+        "title": "Legacy v3 plugin compatibility issues with Tailwind v4 CSS-first config",
+        "url": "https://github.com/tailwindlabs/tailwindcss/issues/15820",
+        "canonicalUrl": "https://github.com/tailwindlabs/tailwindcss/issues/15820",
+        "domain": "github.com",
+        "author": "css_ops",
+        "publishedAt": "2026-09-12T00:00:00Z",
+        "snippet": "Some teams hit plugin compatibility caveats when migrating from Tailwind v3 JavaScript configs to v4 CSS-first configs in production.",
+        "engagement": { "comments": 74, "score": 165 },
+        "scores": { "freshness": 0.92, "humanSignal": 0.91, "authority": 0.88, "spamRisk": 0.02, "relevance": 0.94 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "sent-02",
+    "category": "community_sentiment",
+    "query": "Real-world developer experience with Kubernetes Gateway API vs Ingress NGINX",
+    "claims": [
+      {
+        "statement": "Kubernetes Gateway API provides richer role-based routing primitives than legacy Ingress resources.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "Practitioners note extra CRD complexity during initial Gateway API migration.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "s02-doc",
+        "platform": "web",
+        "sourceType": "official_doc",
+        "title": "Kubernetes Gateway API Introduction",
+        "url": "https://gateway-api.sigs.k8s.io/",
+        "canonicalUrl": "https://gateway-api.sigs.k8s.io/",
+        "domain": "sigs.k8s.io",
+        "publishedAt": "2026-08-10T00:00:00Z",
+        "snippet": "Kubernetes Gateway API provides richer role-based routing primitives than legacy Ingress resources.",
+        "engagement": {},
+        "scores": { "freshness": 0.9, "humanSignal": 0.55, "authority": 0.95, "spamRisk": 0.0, "relevance": 0.94 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "s02-hn",
+        "platform": "hackernews",
+        "sourceType": "community_post",
+        "title": "Migrating from Ingress NGINX to Gateway API in production",
+        "url": "https://news.ycombinator.com/item?id=42110990",
+        "canonicalUrl": "https://news.ycombinator.com/item?id=42110990",
+        "domain": "news.ycombinator.com",
+        "author": "k8s_sre",
+        "publishedAt": "2026-10-18T00:00:00Z",
+        "snippet": "In production, practitioners note extra CRD complexity during initial Gateway API migration, though long-term routing is cleaner.",
+        "engagement": { "score": 160, "comments": 92 },
+        "scores": { "freshness": 0.94, "humanSignal": 0.9, "authority": 0.78, "spamRisk": 0.02, "relevance": 0.92 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "s02-reddit",
+        "platform": "reddit",
+        "sourceType": "community_post",
+        "title": "Gateway API migration lessons learned",
+        "url": "https://www.reddit.com/r/kubernetes/comments/gwapi_lessons",
+        "canonicalUrl": "https://www.reddit.com/r/kubernetes/comments/gwapi_lessons",
+        "domain": "reddit.com",
+        "author": "cluster_admin",
+        "publishedAt": "2026-11-01T00:00:00Z",
+        "snippet": "Echoing others: practitioners note extra CRD complexity during initial Gateway API migration.",
+        "engagement": { "score": 115, "comments": 47, "upvoteRatio": 0.94 },
+        "scores": { "freshness": 0.95, "humanSignal": 0.87, "authority": 0.74, "spamRisk": 0.02, "relevance": 0.9 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "sent-03",
+    "category": "community_sentiment",
+    "query": "Production sentiment on uv Python package manager replacing pip and poetry",
+    "claims": [
+      {
+        "statement": "uv resolves and installs Python dependencies an order of magnitude faster than pip.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "uv replaces pip, virtualenv, and pyenv workflows in a single Rust binary.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "s03-gh",
+        "platform": "github",
+        "sourceType": "primary_code",
+        "title": "astral-sh/uv",
+        "url": "https://github.com/astral-sh/uv",
+        "canonicalUrl": "https://github.com/astral-sh/uv",
+        "domain": "github.com",
+        "author": "astral-sh",
+        "publishedAt": "2026-12-02T00:00:00Z",
+        "snippet": "uv resolves and installs Python dependencies an order of magnitude faster than pip and replaces pip, virtualenv, and pyenv workflows in a single Rust binary.",
+        "engagement": { "stars": 48000 },
+        "scores": { "freshness": 0.98, "humanSignal": 0.85, "authority": 0.96, "spamRisk": 0.01, "relevance": 0.96 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "s03-bsky",
+        "platform": "bluesky",
+        "sourceType": "community_post",
+        "title": "@pydev.bsky.social on switching CI to uv",
+        "url": "https://bsky.app/profile/pydev.bsky.social/post/441",
+        "canonicalUrl": "https://bsky.app/profile/pydev.bsky.social/post/441",
+        "domain": "bsky.app",
+        "author": "pydev.bsky.social",
+        "publishedAt": "2026-12-05T00:00:00Z",
+        "snippet": "We switched 15 Dockerfiles from pip to uv in production; CI builds dropped from 3m to 18s.",
+        "engagement": { "score": 94, "comments": 21 },
+        "scores": { "freshness": 0.98, "humanSignal": 0.88, "authority": 0.72, "spamRisk": 0.02, "relevance": 0.92 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "sent-04",
+    "category": "community_sentiment",
+    "query": "Developer thoughts on GraphQL vs tRPC and REST in 2026",
+    "claims": [
+      {
+        "statement": "Full-stack TypeScript teams frequently prefer tRPC over GraphQL for internal monorepo APIs.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "GraphQL remains widely used when multiple heterogeneous clients need flexible field selection.",
+        "expectedVerdict": "SUPPORTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "s04-hn",
+        "platform": "hackernews",
+        "sourceType": "community_post",
+        "title": "Why our team moved from GraphQL to tRPC",
+        "url": "https://news.ycombinator.com/item?id=42155200",
+        "canonicalUrl": "https://news.ycombinator.com/item?id=42155200",
+        "domain": "news.ycombinator.com",
+        "author": "fullstack_dev",
+        "publishedAt": "2026-10-28T00:00:00Z",
+        "snippet": "Full-stack TypeScript teams frequently prefer tRPC over GraphQL for internal monorepo APIs, while GraphQL remains widely used when multiple heterogeneous clients need flexible field selection.",
+        "engagement": { "score": 280, "comments": 195 },
+        "scores": { "freshness": 0.94, "humanSignal": 0.9, "authority": 0.78, "spamRisk": 0.02, "relevance": 0.92 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "s04-reddit",
+        "platform": "reddit",
+        "sourceType": "community_post",
+        "title": "GraphQL vs tRPC in 2026?",
+        "url": "https://www.reddit.com/r/node/comments/gql_trpc_2026",
+        "canonicalUrl": "https://www.reddit.com/r/node/comments/gql_trpc_2026",
+        "domain": "reddit.com",
+        "author": "api_eng",
+        "publishedAt": "2026-11-11T00:00:00Z",
+        "snippet": "In production, full-stack TypeScript teams frequently prefer tRPC over GraphQL for internal monorepo APIs. GraphQL remains widely used when multiple heterogeneous clients need flexible field selection.",
+        "engagement": { "score": 145, "comments": 76, "upvoteRatio": 0.93 },
+        "scores": { "freshness": 0.95, "humanSignal": 0.88, "authority": 0.74, "spamRisk": 0.02, "relevance": 0.91 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  },
+  {
+    "id": "sent-05",
+    "category": "community_sentiment",
+    "query": "Honest reviews of Model Context Protocol MCP servers in IDE workflows",
+    "claims": [
+      {
+        "statement": "MCP stdio servers must write diagnostic logs only to stderr to avoid corrupting JSON-RPC frames on stdout.",
+        "expectedVerdict": "SUPPORTED"
+      },
+      {
+        "statement": "MCP servers require a paid enterprise license to run locally over stdio.",
+        "expectedVerdict": "CONTRADICTED"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "s05-doc",
+        "platform": "web",
+        "sourceType": "official_doc",
+        "title": "Model Context Protocol Specification — Stdio Transport",
+        "url": "https://modelcontextprotocol.io/docs/concepts/transports",
+        "canonicalUrl": "https://modelcontextprotocol.io/docs/concepts/transports",
+        "domain": "modelcontextprotocol.io",
+        "publishedAt": "2026-11-01T00:00:00Z",
+        "snippet": "MCP stdio servers must write diagnostic logs only to stderr to avoid corrupting JSON-RPC frames on stdout. MCP is open-source and does not require a paid enterprise license to run locally over stdio.",
+        "engagement": {},
+        "scores": { "freshness": 0.95, "humanSignal": 0.7, "authority": 0.98, "spamRisk": 0.0, "relevance": 0.97 },
+        "metadata": {},
+        "duplicateCount": 0
+      },
+      {
+        "id": "s05-gh",
+        "platform": "github",
+        "sourceType": "issue_thread",
+        "title": "Common pitfall: console.log breaking MCP stdio transport",
+        "url": "https://github.com/modelcontextprotocol/typescript-sdk/issues/210",
+        "canonicalUrl": "https://github.com/modelcontextprotocol/typescript-sdk/issues/210",
+        "domain": "github.com",
+        "author": "mcp_builder",
+        "publishedAt": "2026-11-15T00:00:00Z",
+        "snippet": "We hit a JSON parse crash in production because a dependency wrote to stdout; MCP stdio servers must write diagnostic logs only to stderr.",
+        "engagement": { "comments": 32, "score": 85 },
+        "scores": { "freshness": 0.96, "humanSignal": 0.9, "authority": 0.9, "spamRisk": 0.01, "relevance": 0.95 },
+        "metadata": {},
+        "duplicateCount": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-16T01:50:26.478Z",
+  "caseCount": 20,
+  "metrics": [
+    {
+      "name": "VeriScope (Full Pipeline)",
+      "claimPrecisionPct": 100,
+      "unsupportedHallucinationRatePct": 0,
+      "contradictionDetectionRatePct": 100,
+      "humanSignalRatioPct": 65.7,
+      "crossPlatformDiversity": 1.85,
+      "p95LatencyMs": 0.6
+    },
+    {
+      "name": "Baseline A — Single Web Search MCP",
+      "claimPrecisionPct": 55.6,
+      "unsupportedHallucinationRatePct": 72.7,
+      "contradictionDetectionRatePct": 0,
+      "humanSignalRatioPct": 22.4,
+      "crossPlatformDiversity": 0.65,
+      "p95LatencyMs": 0.02
+    },
+    {
+      "name": "Baseline B — Semantic Snippet MCP",
+      "claimPrecisionPct": 60,
+      "unsupportedHallucinationRatePct": 90.9,
+      "contradictionDetectionRatePct": 0,
+      "humanSignalRatioPct": 34.7,
+      "crossPlatformDiversity": 0.95,
+      "p95LatencyMs": 0.02
+    },
+    {
+      "name": "Baseline C — Unfiltered Multi-Platform Dump",
+      "claimPrecisionPct": 71.8,
+      "unsupportedHallucinationRatePct": 100,
+      "contradictionDetectionRatePct": 0,
+      "humanSignalRatioPct": 61.5,
+      "crossPlatformDiversity": 1.95,
+      "p95LatencyMs": 0.03
+    }
+  ]
+}

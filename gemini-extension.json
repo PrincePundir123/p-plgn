@@ -1,0 +1,75 @@
+{
+  "name": "veriscope-mcp",
+  "version": "1.0.0",
+  "description": "VeriScope: Global multi-platform search, primary-source inspection, human-signal ranking, and atomic claim verification MCP server.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "GitHub Token",
+      "description": "Optional GitHub Personal Access Token for 5,000 req/hr REST API quota.",
+      "envVar": "GITHUB_TOKEN",
+      "sensitive": true
+    },
+    {
+      "name": "GitLab Token",
+      "description": "Optional GitLab Personal Access Token for private/higher-rate GitLab v4 queries.",
+      "envVar": "GITLAB_TOKEN",
+      "sensitive": true
+    },
+    {
+      "name": "YouTube Data API Key",
+      "description": "Optional YouTube Data API v3 key for video search (transcripts work directly by URL).",
+      "envVar": "YOUTUBE_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Reddit Client ID",
+      "description": "Optional Reddit OAuth Client ID.",
+      "envVar": "REDDIT_CLIENT_ID",
+      "sensitive": true
+    },
+    {
+      "name": "Reddit Client Secret",
+      "description": "Optional Reddit OAuth Client Secret.",
+      "envVar": "REDDIT_CLIENT_SECRET",
+      "sensitive": true
+    },
+    {
+      "name": "Tavily API Key",
+      "description": "Optional Tavily Search API key for open-web & social aggregation.",
+      "envVar": "TAVILY_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Brave Search API Key",
+      "description": "Optional Brave Search API key for open-web aggregation.",
+      "envVar": "BRAVE_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Exa API Key",
+      "description": "Optional Exa neural search API key.",
+      "envVar": "EXA_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Stack Exchange API Key",
+      "description": "Optional Stack Exchange v2.3 API key for higher daily quota.",
+      "envVar": "STACKEXCHANGE_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "SearXNG Base URL",
+      "description": "Optional self-hosted SearXNG instance URL.",
+      "envVar": "SEARXNG_URL",
+      "sensitive": false
+    }
+  ],
+  "mcpServers": {
+    "veriscope": {
+      "command": "node",
+      "args": ["${extensionPath}${/}dist${/}server.js"],
+      "cwd": "${extensionPath}"
+    }
+  }
+}

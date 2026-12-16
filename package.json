@@ -1,0 +1,43 @@
+{
+  "name": "veriscope-mcp",
+  "version": "1.0.0",
+  "description": "VeriScope: Multi-platform search, primary-source inspection, human-signal ranking, and atomic claim verification MCP server & Gemini CLI extension.",
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": {
+    "veriscope-mcp": "dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint --no-error-on-unmatched-pattern src tests benchmarks",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/server.js",
+    "bench": "tsx benchmarks/compare.ts",
+    "smoke:live": "tsx scripts/smoke-live.ts",
+    "install:local": "node scripts/install-local.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@mozilla/readability": "^0.6.0",
+    "cheerio": "^1.0.0",
+    "linkedom": "^0.18.9",
+    "youtube-transcript": "^1.2.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.24.0",
+    "@types/node": "^22.14.0",
+    "eslint": "^9.24.0",
+    "globals": "^16.0.0",
+    "msw": "^2.7.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.29.0",
+    "vitest": "^3.1.1"
+  }
+}

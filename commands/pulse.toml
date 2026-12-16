@@ -1,0 +1,13 @@
+description = "Audit Official Marketing vs. Real-World Human Practitioner Reality for a tool, framework, or claim."
+prompt = """
+Perform an Official-vs-Human Reality pulse check on: {{args}}
+
+Follow this exact workflow:
+1. Call `run_verified_research` targeting `["github", "hackernews", "reddit", "bluesky", "stackexchange", "youtube", "web"]`.
+2. Call `inspect_primary_source` on the top 2 highest-HumanSignal GitHub issues or timestamped YouTube transcripts.
+3. Deliver a concise **Official Docs vs. Human Reality** table highlighting:
+   - What official marketing/docs claim
+   - What production practitioners actually report (bugs, regressions, caveats, workarounds)
+   - Direct primary links and YouTube `?t=SECONDS` timestamps
+   - Any unverified hype quarantined separately
+"""

@@ -1,0 +1,14 @@
+description = "Run a full multi-platform primary-source verification audit on a topic or claim."
+prompt = """
+Verify the following topic or claim using the VeriScope MCP server: {{args}}
+
+Follow this exact workflow:
+1. Call `run_verified_research` with `query` set to the user's topic.
+2. If any high-impact GitHub issue, release note, or YouTube video was not yet deeply inspected, call `inspect_primary_source` on it.
+3. Present the final report with these sections:
+   - **Verified Findings** (`VERIFIED_PRIMARY` and `VERIFIED_CONSENSUS` only, with clickable citations)
+   - **Disputed & Outdated Claims** (if any)
+   - **Official Docs vs. Human Reality** (if divergence exists)
+   - **Quarantined Unverified Claims** (explicitly excluded from main findings)
+   - **Platform Coverage & Health**
+"""
